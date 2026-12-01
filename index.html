@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b7a75">
+  <title>ReTech Connect</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Conversations">
+      <header class="sidebar-header">
+        <button class="brand" type="button" aria-label="ReTech Connect home">
+          <span class="brand-mark">R</span>
+          <span class="brand-name">ReTech Connect</span>
+        </button>
+        <div class="header-actions">
+          <button class="icon-button" id="newChatButton" type="button" aria-label="Start new chat" title="New chat">+</button>
+          <button class="icon-button" id="themeButton" type="button" aria-label="Toggle dark mode" title="Dark mode">◐</button>
+        </div>
+      </header>
+
+      <div class="search-wrap">
+        <label class="search-box" for="searchInput">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Search conversations">
+        </label>
+      </div>
+
+      <section class="chat-list" id="chatList" aria-live="polite"></section>
+      <div class="empty-list" id="emptyList" hidden>
+        <span class="empty-list-icon">💬</span>
+        <p>No conversations found</p>
+      </div>
+    </aside>
+
+    <section class="chat-panel" id="chatPanel" aria-label="Chat window">
+      <header class="chat-header">
+        <button class="back-button" id="backButton" type="button" aria-label="Back to conversations">‹</button>
+        <div class="chat-contact">
+          <div class="avatar" id="headerAvatar"></div>
+          <div>
+            <h1 id="headerName">Select a conversation</h1>
+            <p id="headerStatus">Choose someone from the list</p>
+          </div>
+        </div>
+        <div class="chat-actions">
+          <button class="icon-button" id="contactButton" type="button" aria-label="View contact" title="View contact">i</button>
+          <button class="icon-button" id="settingsButton" type="button" aria-label="Chat settings" title="Settings">⋮</button>
+        </div>
+        <div class="settings-menu" id="settingsMenu" hidden>
+          <button type="button" data-action="view">View Contact</button>
+          <button type="button" data-action="mute">Mute Notifications</button>
+          <button type="button" data-action="clear">Clear Chat</button>
+          <button type="button" data-action="delete" class="danger">Delete Conversation</button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="emoji-picker" id="emojiPicker" hidden aria-label="Emoji picker">
+        <button type="button" data-emoji="😀">😀</button>
+        <button type="button" data-emoji="😂">😂</button>
+        <button type="button" data-emoji="😍">😍</button>
+        <button type="button" data-emoji="😊">😊</button>
+        <button type="button" data-emoji="👍">👍</button>
+        <button type="button" data-emoji="🎉">🎉</button>
+        <button type="button" data-emoji="❤️">❤️</button>
+        <button type="button" data-emoji="🔥">🔥</button>
+        <button type="button" data-emoji="👏">👏</button>
+        <button type="button" data-emoji="🙌">🙌</button>
+        <button type="button" data-emoji="✨">✨</button>
+        <button type="button" data-emoji="✅">✅</button>
+      </div>
+
+      <footer class="composer">
+        <button class="icon-button attach-button" id="attachButton" type="button" aria-label="Attach file" title="Attach file">⌕</button>
+        <button class="icon-button emoji-button" id="emojiButton" type="button" aria-label="Choose emoji" title="Emoji">☺</button>
+        <input class="message-input" id="messageInput" type="text" maxlength="1000" placeholder="Type a message" aria-label="Message">
+        <button class="send-button" id="sendButton" type="button" aria-label="Send message" title="Send">➤</button>
+      </footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <div id="modalContent"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="chats.js"></script>
+  <script src="messages.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
